@@ -3,11 +3,8 @@ const path = require("node:path");
 
 const createWindow = () => {
   const win = new BrowserWindow({
-    width: 100,
-    height: 100,
-    resizable: false,
-    frame: false,
-    transparent: true,
+    width: 800,
+    height: 500,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
@@ -18,6 +15,25 @@ const createWindow = () => {
 
   win.once("ready-to-show", () => {
     win.show();
+  });
+
+  win.on("blur", () => {
+    console.log("Window is out of focus");
+  });
+  win.on("focus", () => {
+    console.log("Window is in focus");
+  });
+  win.on("maximize", () => {
+    console.log("Window is maximized by the user");
+  });
+  win.on("unmaximize", () => {
+    console.log("Window is unmaximized by the user");
+  });
+  win.on("minimize", () => {
+    console.log("Window is minimized by the user");
+  });
+  win.on("restore", () => {
+    console.log("Window is restored from minimized state by the user");
   });
 };
 

@@ -3,7 +3,7 @@ body {
   padding: 0;
   background-color: rgba(0, 0, 0, 0); /* Transparent background */
 }
-.white-circle {
+/* .white-circle {
   width: 100px;
   height: 100px;
   background-color: white;
@@ -16,4 +16,4 @@ body {
 }
 .white-circle p {
   -webkit-app-region: no-drag;
-}
+} */
