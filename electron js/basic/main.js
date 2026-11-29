@@ -3,19 +3,15 @@ const path = require("node:path");
 
 const createWindow = () => {
   const win = new BrowserWindow({
-    width: 800,
-    height: 600,
-    backgroundColor: "#f0f0f0",
-    show: false,
+    width: 100,
+    height: 100,
+    resizable: false,
+    frame: false,
+    transparent: true,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
-    // minWidth: 800,
-    // minHeight: 600,
-    // maxWidth: 1200,
-    // maxHeight: 1000,
-    // resizable: false,
-    // movable: false,
+    title: "Learning Electron",
   });
 
   win.loadFile("index.html");
