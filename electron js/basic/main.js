@@ -10,6 +10,12 @@ const createWindow = () => {
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
+    // minWidth: 800,
+    // minHeight: 600,
+    // maxWidth: 1200,
+    // maxHeight: 1000,
+    // resizable: false,
+    // movable: false,
   });
 
   win.loadFile("index.html");
