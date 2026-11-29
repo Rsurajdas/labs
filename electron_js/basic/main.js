@@ -15,7 +15,7 @@ const createWindow = () => {
 
   win.loadFile("index.html");
 
-  win.setPosition(250, 100);
+  // win.setPosition(250, 100);
 
   win.once("ready-to-show", () => {
     win.show();
