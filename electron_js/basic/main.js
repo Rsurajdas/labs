@@ -3,8 +3,10 @@ const path = require("node:path");
 
 const createWindow = () => {
   const win = new BrowserWindow({
-    width: 800,
-    height: 500,
+    width: 1024,
+    height: 786,
+    x: 100,
+    y: 100,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
@@ -12,6 +14,8 @@ const createWindow = () => {
   });
 
   win.loadFile("index.html");
+
+  win.setPosition(250, 100);
 
   win.once("ready-to-show", () => {
     win.show();
