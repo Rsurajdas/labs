@@ -5,12 +5,18 @@ const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
     height: 600,
+    backgroundColor: "#f0f0f0",
+    show: false,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
   });
 
   win.loadFile("index.html");
+
+  win.once("ready-to-show", () => {
+    win.show();
+  });
 };
 
 app.whenReady().then(() => {
