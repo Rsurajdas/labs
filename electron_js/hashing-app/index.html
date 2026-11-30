@@ -18,11 +18,23 @@
       crossorigin="anonymous"
     />
     <link href="./styles.css" rel="stylesheet" />
-    <title>Hello from Electron renderer!</title>
+    <title>Hashing App</title>
   </head>
   <body>
-    <h1>Hello from Electron renderer!</h1>
-    <p>👋</p>
+    <div class="container-fluid" id="container">
+      <div class="row">
+        <div class="col-12">
+          <h3 class="hash-heading">Input</h3>
+          <textarea
+            row="2"
+            name="text-input"
+            id="text-input"
+            class="form-control text-input"
+            placeholder="Please enter the text to hash it..."
+          ></textarea>
+        </div>
+      </div>
+    </div>
     <script src="./renderer.js"></script>
   </body>
 </html>
