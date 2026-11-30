@@ -6,6 +6,7 @@ function createWindow() {
     width: 1024,
     height: 786,
     show: false,
+    backgroundColor: "#f0f0f0",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
