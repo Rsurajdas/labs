@@ -1,11 +1,31 @@
-*,
+/* *,
 *::after,
 *::before {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
+} */
 
 body {
-  background-color: #f0f0f0;
+  background-color: darkslateblue;
+}
+
+.text-input {
+  font-size: 1rem;
+  background-color: grey;
+  color: #fff;
+}
+
+.text-input:placeholder {
+  color: #fff;
+}
+
+.hash-heading {
+  color: #fff;
+}
+
+.hash-output {
+  height: 3rem;
+  border-radius: 0.375rem;
+  background-color: grey;
 }
