@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, dialog } = require("electron");
 const path = require("node:path");
 
 const createWindow = () => {
@@ -38,6 +38,17 @@ const createWindow = () => {
   });
   win.on("restore", () => {
     console.log("Window is restored from minimized state by the user");
+  });
+  win.on("close", (e) => {
+    const choice = dialog.showMessageBoxSync(win, {
+      type: "question",
+      buttons: ["Cancel", "Close"],
+      title: "Confirm",
+      message: "Are you sure you want to close this window?",
+    });
+    if (choice === 0) {
+      e.preventDefault();
+    }
   });
 };
 
