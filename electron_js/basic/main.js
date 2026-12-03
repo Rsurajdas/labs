@@ -59,6 +59,19 @@ app.whenReady().then(() => {
     if (!BrowserWindow.getAllWindows().length) createWindow();
   });
 });
+
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
+});
+
+app.on("before-quit", () => {
+  console.log("Application is about to quit");
+});
+
+app.on("will-quit", () => {
+  console.log("Application will quit");
+});
+
+app.on("quit", (e, eventCode) => {
+  console.log("Application has quit with event code:", eventCode);
 });
