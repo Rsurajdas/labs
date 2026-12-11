@@ -1,0 +1,15 @@
+{
+  "name": "image-shrink",
+  "version": "1.0.0",
+  "description": "",
+  "license": "MIT",
+  "author": "skd",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}
