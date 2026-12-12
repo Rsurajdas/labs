@@ -27,18 +27,21 @@ function createWindow() {
 const menu = [
   ...(isMac ? [{ role: "appMenu" }] : []),
   {
-    label: "File",
-    submenu: [
-      {
-        label: "Quit",
-        role: "quit",
-        accelerator: "CmdOrCtrl+Q",
-      },
-    ],
-    click: () => {
-      app.quit();
-    },
+    role: "fileMenu",
   },
+  ...(isDev
+    ? [
+        {
+          label: "Developer",
+          submenu: [
+            { role: "reload" },
+            { role: "forcereload" },
+            { type: "separator" },
+            { role: "toggledevtools" },
+          ],
+        },
+      ]
+    : []),
 ];
 
 app.whenReady().then(() => {
@@ -47,14 +50,14 @@ app.whenReady().then(() => {
   const mainMenu = Menu.buildFromTemplate(menu);
   Menu.setApplicationMenu(mainMenu);
 
-  if (isDev) {
-    globalShortcut.register("CmdOrCtrl+R", () => {
-      win.reload();
-    });
-    globalShortcut.register(isMac ? "Command+Alt+I" : "Ctrl+Shift+I", () => {
-      win.toggleDevTools();
-    });
-  }
+  // if (isDev) {
+  //   globalShortcut.register("CmdOrCtrl+R", () => {
+  //     win.reload();
+  //   });
+  //   globalShortcut.register(isMac ? "Command+Alt+I" : "Ctrl+Shift+I", () => {
+  //     win.toggleDevTools();
+  //   });
+  // }
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
