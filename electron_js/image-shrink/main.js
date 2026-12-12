@@ -11,14 +11,20 @@ let aboutWin;
 function createWindow() {
   win = new BrowserWindow({
     title: "ImageShrink",
-    width: 500,
+    width: isDev ? 800 : 500,
     height: 600,
     icon: `${__dirname}/assets/icons/Icon_256x256.png`,
     resizeable: isDev,
     show: false,
     backgroundColor: "f0f0f0",
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false,
+    },
   });
   win.loadFile("./app/index.html");
+
+  win.webContents.openDevTools();
 
   win.once("ready-to-show", () => {
     win.show();
@@ -73,14 +79,14 @@ app.whenReady().then(() => {
   const mainMenu = Menu.buildFromTemplate(menu);
   Menu.setApplicationMenu(mainMenu);
 
-  // if (isDev) {
-  //   globalShortcut.register("CmdOrCtrl+R", () => {
-  //     win.reload();
-  //   });
-  //   globalShortcut.register(isMac ? "Command+Alt+I" : "Ctrl+Shift+I", () => {
-  //     win.toggleDevTools();
-  //   });
-  // }
+  if (isDev) {
+    globalShortcut.register("CmdOrCtrl+R", () => {
+      win.reload();
+    });
+    // globalShortcut.register(isMac ? "Command+Alt+I" : "Ctrl+Shift+I", () => {
+    //   win.toggleDevTools();
+    // });
+  }
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
