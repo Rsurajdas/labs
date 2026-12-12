@@ -8,10 +8,33 @@
   "main": "main.js",
   "scripts": {
     "dev": "nodemon --exec electron .",
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.skd.imageshrink",
+    "productName": "ImageShrink",
+    "files": [
+      "main.js",
+      "app/**/*",
+      "assets/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/mozjpeg/**/*",
+      "node_modules/pngquant-bin/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icons/win/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "devDependencies": {
     "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "nodemon": "^3.1.14"
   },
   "dependencies": {
@@ -23,6 +46,7 @@
   },
   "allowScripts": {
     "mozjpeg@8.0.0": true,
-    "pngquant-bin@9.0.0": true
+    "pngquant-bin@9.0.0": true,
+    "electron-winstaller@5.4.0": true
   }
 }
