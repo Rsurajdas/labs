@@ -6,6 +6,7 @@ const isDev = process.env.NODE_ENV !== "production";
 const isMac = process.platform === "darwin";
 
 let win;
+let aboutWin;
 
 function createWindow() {
   win = new BrowserWindow({
@@ -24,8 +25,29 @@ function createWindow() {
   });
 }
 
+function createAboutWindow() {
+  aboutWin = new BrowserWindow({
+    title: "About ImageShrink",
+    width: 300,
+    height: 300,
+    icon: `${__dirname}/assets/icons/Icon_256x256.png`,
+    resizable: false,
+    backgroundColor: "f0f0f0",
+    parent: win,
+    autoHideMenuBar: true,
+  });
+  aboutWin.loadFile("about.html");
+}
+
 const menu = [
-  ...(isMac ? [{ role: "appMenu" }] : []),
+  ...(isMac
+    ? [
+        {
+          label: app.name,
+          submenu: [{ label: "About", click: createAboutWindow }],
+        },
+      ]
+    : []),
   {
     role: "fileMenu",
   },
@@ -42,6 +64,7 @@ const menu = [
         },
       ]
     : []),
+  ...(!isMac ? [{ label: "About", click: createAboutWindow }] : []),
 ];
 
 app.whenReady().then(() => {
