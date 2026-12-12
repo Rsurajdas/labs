@@ -26,7 +26,7 @@ const menu = [
   ...(isMac ? [{ role: "appMenu" }] : []),
   {
     label: "File",
-    submenu: [isMac ? { role: "close" } : { role: "quit" }],
+    submenu: [{ label: "Quit", role: "quit", accelerator: "CmdOrCtrl+Q" }],
     click: () => {
       app.quit();
     },
