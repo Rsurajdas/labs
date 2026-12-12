@@ -18,7 +18,7 @@ function createWindow() {
     show: false,
     backgroundColor: "f0f0f0",
   });
-  win.loadFile("index.html");
+  win.loadFile("./app/index.html");
 
   win.once("ready-to-show", () => {
     win.show();
@@ -36,7 +36,7 @@ function createAboutWindow() {
     parent: win,
     autoHideMenuBar: true,
   });
-  aboutWin.loadFile("about.html");
+  aboutWin.loadFile("./app/about.html");
 }
 
 const menu = [
