@@ -1,12 +1,14 @@
-const { app, BrowserWindow, Menu } = require("electron");
+const { app, BrowserWindow, Menu, globalShortcut } = require("electron");
 
 process.env.NODE_ENV = "development";
 
 const isDev = process.env.NODE_ENV !== "production";
 const isMac = process.platform === "darwin";
 
+let win;
+
 function createWindow() {
-  const win = new BrowserWindow({
+  win = new BrowserWindow({
     title: "ImageShrink",
     width: 500,
     height: 600,
@@ -26,7 +28,13 @@ const menu = [
   ...(isMac ? [{ role: "appMenu" }] : []),
   {
     label: "File",
-    submenu: [{ label: "Quit", role: "quit", accelerator: "CmdOrCtrl+Q" }],
+    submenu: [
+      {
+        label: "Quit",
+        role: "quit",
+        accelerator: "CmdOrCtrl+Q",
+      },
+    ],
     click: () => {
       app.quit();
     },
@@ -38,6 +46,13 @@ app.whenReady().then(() => {
 
   const mainMenu = Menu.buildFromTemplate(menu);
   Menu.setApplicationMenu(mainMenu);
+
+  globalShortcut.register("CmdOrCtrl+R", () => {
+    win.reload();
+  });
+  globalShortcut.register(isMac ? "Command+Alt+I" : "Ctrl+Shift+I", () => {
+    win.toggleDevTools();
+  });
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
