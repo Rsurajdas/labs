@@ -1,4 +1,10 @@
-const { app, BrowserWindow, Menu, globalShortcut } = require("electron");
+const {
+  app,
+  BrowserWindow,
+  Menu,
+  globalShortcut,
+  ipcMain,
+} = require("electron");
 
 process.env.NODE_ENV = "development";
 
@@ -72,6 +78,10 @@ const menu = [
     : []),
   ...(!isMac ? [{ label: "About", click: createAboutWindow }] : []),
 ];
+
+ipcMain.on("image:minimize", (e, options) => {
+  console.log(options);
+});
 
 app.whenReady().then(() => {
   createWindow();
