@@ -4,7 +4,12 @@ const {
   Menu,
   globalShortcut,
   ipcMain,
+  shell,
 } = require("electron");
+const imagemin = require("imagemin").default;
+const imageminMozjpeg = require("imagemin-mozjpeg").default;
+const imageminPngquant = require("imagemin-pngquant").default;
+const slash = require("slash").default;
 
 process.env.NODE_ENV = "development";
 
@@ -79,8 +84,31 @@ const menu = [
   ...(!isMac ? [{ label: "About", click: createAboutWindow }] : []),
 ];
 
+async function shrinkImage({ imgPath, quality, dest }) {
+  try {
+    const pngQuality = quality / 100;
+    console.log(imgPath, quality, dest);
+
+    const files = await imagemin([slash(imgPath)], {
+      destination: dest,
+      plugins: [
+        imageminMozjpeg({ quality }),
+        imageminPngquant({
+          quality: [pngQuality, pngQuality],
+        }),
+      ],
+    });
+    console.log(files);
+    shell.openPath(dest);
+
+    win.webContents.send("image:done");
+  } catch (err) {
+    console.error(err);
+  }
+}
+
 ipcMain.on("image:minimize", (e, options) => {
-  console.log(options);
+  shrinkImage(options);
 });
 
 app.whenReady().then(() => {
