@@ -61,6 +61,10 @@ app.whenReady().then(() => {
       createWindow();
     }
   });
+
+  win.on("closed", () => {
+    win = null;
+  });
 });
 
 app.on("window-all-closed", () => {
