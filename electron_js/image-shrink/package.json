@@ -15,21 +15,10 @@
     "appId": "com.skd.imageshrink",
     "productName": "ImageShrink",
     "files": [
-      "main.js",
-      "app/**/*",
-      "assets/**/*"
+      "**/*"
     ],
-    "asarUnpack": [
-      "node_modules/mozjpeg/**/*",
-      "node_modules/pngquant-bin/**/*"
-    ],
-    "win": {
-      "target": "nsis",
-      "icon": "assets/icons/win/icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+    "directories": {
+      "output": "dist"
     }
   },
   "devDependencies": {
