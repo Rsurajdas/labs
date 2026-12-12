@@ -10,8 +10,9 @@ const imagemin = require("imagemin").default;
 const imageminMozjpeg = require("imagemin-mozjpeg").default;
 const imageminPngquant = require("imagemin-pngquant").default;
 const slash = require("slash").default;
+const logger = require("electron-log");
 
-process.env.NODE_ENV = "development";
+process.env.NODE_ENV = "production";
 
 const isDev = process.env.NODE_ENV !== "production";
 const isMac = process.platform === "darwin";
@@ -35,7 +36,9 @@ function createWindow() {
   });
   win.loadFile("./app/index.html");
 
-  win.webContents.openDevTools();
+  if (isDev) {
+    win.webContents.openDevTools();
+  }
 
   win.once("ready-to-show", () => {
     win.show();
@@ -91,18 +94,18 @@ async function shrinkImage({ imgPath, quality, dest }) {
     const files = await imagemin([slash(imgPath)], {
       destination: dest,
       plugins: [
-        imageminMozjpeg({ quality }),
+        imageminMozjpeg({ quality: Number(quality) }),
         imageminPngquant({
-          quality: [pngQuality, pngQuality],
+          quality: [0, pngQuality],
         }),
       ],
     });
-    console.log(files);
+    logger.info(files);
     shell.openPath(dest);
 
     win.webContents.send("image:done");
   } catch (err) {
-    console.error(err);
+    logger.error(err);
   }
 }
 
