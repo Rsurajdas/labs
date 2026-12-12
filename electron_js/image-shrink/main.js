@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, Menu } = require("electron");
 
 process.env.NODE_ENV = "development";
 
@@ -12,12 +12,32 @@ function createWindow() {
     height: 600,
     icon: `${__dirname}/assets/icons/Icon_256x256.png`,
     resizeable: isDev,
+    show: false,
+    backgroundColor: "f0f0f0",
   });
   win.loadFile("index.html");
+
+  win.once("ready-to-show", () => {
+    win.show();
+  });
 }
+
+const menu = [
+  ...(isMac ? [{ role: "appMenu" }] : []),
+  {
+    label: "File",
+    submenu: [isMac ? { role: "close" } : { role: "quit" }],
+    click: () => {
+      app.quit();
+    },
+  },
+];
 
 app.whenReady().then(() => {
   createWindow();
+
+  const mainMenu = Menu.buildFromTemplate(menu);
+  Menu.setApplicationMenu(mainMenu);
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {
