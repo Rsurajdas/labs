@@ -87,7 +87,6 @@ const menu = [
 async function shrinkImage({ imgPath, quality, dest }) {
   try {
     const pngQuality = quality / 100;
-    console.log(imgPath, quality, dest);
 
     const files = await imagemin([slash(imgPath)], {
       destination: dest,
