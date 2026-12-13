@@ -8,7 +8,10 @@ This is a scratchpad, not a portfolio. Code here is written to understand someth
 
 ## Currently working on
 
-- **Electron:** `electron_js/basic/` is a new topic — a minimal Electron app following the official tutorial. `main.js` is the main process: on `app.whenReady()` it builds a `BrowserWindow` (1024×786, positioned at `x`/`y` 100, a `title`, and a `webPreferences.preload` script), loads `index.html` with `loadFile`, defers `win.show()` to the `ready-to-show` event, and logs the window lifecycle events (`blur`/`focus`/`maximize`/`unmaximize`/`minimize`/`restore`). It also wires the cross-platform patterns: re-create a window on macOS `activate` when none are open, and quit on `window-all-closed` except on darwin. `preload.js` runs before the page loads and swaps in the Chrome/Node/Electron versions on `DOMContentLoaded`. `index.html` sets a Content-Security-Policy, and `styles.css` experiments with a transparent window background and a draggable `-webkit-app-region` circle (now commented out). `npm start` runs it under `nodemon`, watching `.js`/`.html`/`.css`.
+- **Electron:** `electron_js/` has grown from the official tutorial into three small desktop apps, each in its own folder.
+  - **`basic/`** — the minimal tutorial app. `main.js` is the main process: on `app.whenReady()` it builds a `BrowserWindow` (1024×786, positioned at `x`/`y` 100, a `title`, and a `webPreferences.preload` script), loads `index.html` with `loadFile`, defers `win.show()` to the `ready-to-show` event, and logs the window lifecycle events (`blur`/`focus`/`maximize`/`unmaximize`/`minimize`/`restore`). It also wires the cross-platform patterns: re-create a window on macOS `activate` when none are open, and quit on `window-all-closed` except on darwin. `preload.js` runs before the page loads and swaps in the Chrome/Node/Electron versions on `DOMContentLoaded`. `index.html` sets a Content-Security-Policy, and `styles.css` experiments with a transparent window background and a draggable `-webkit-app-region` circle (now commented out). `npm start` runs it under `nodemon`, watching `.js`/`.html`/`.css`.
+  - **`hashing-app/`** — a real-time text hashing tool. The renderer listens on a textarea's `input` event and runs the text through Node's `crypto` module, printing the live MD5, SHA-1, SHA-256, and SHA-512 digests into four `<pre>` blocks. Styled with Bootstrap (pulled from the jsdelivr CDN, which the CSP allowlists) plus a small `styles.css`; `nodeIntegration: true` / `contextIsolation: false` let the renderer `require("crypto")` directly. First go at packaging: `npm run build` runs `electron-builder` to produce a Windows installer (`Hashing App Setup 1.0.0.exe`) under `dist/` (gitignored).
+  - **`image-shrink/`** — the current focus, an "ImageShrink" app that compresses JPEG/PNG images. The renderer (Materialize CSS + Font Awesome) takes a file and a quality slider and sends an `image:minimize` IPC message; `main.js` handles it in `shrinkImage`, running `imagemin` with `imagemin-mozjpeg` and `imagemin-pngquant`, writing to `~/imageshrink`, opening the folder with `shell.openPath`, and sending `image:done` back so the renderer shows a toast. It also builds a native application `Menu` (with macOS- and dev-only branches), an "About" child `BrowserWindow`, a `CmdOrCtrl+R` global shortcut in dev, logs with `electron-log`, and forces `NODE_ENV=production` (so the dev-only DevTools/resizing stay off). `npm run build` runs `electron-builder --win`; app icons for win/mac/linux live under `app/assets/icons/`.
 - **System design:** `system_design/` is a new topic working through software architecture from a large-scale-systems course (the `Software+Architecture+and+Design+of+Large+Scale+Systems` workbook PDF). Notes so far: an intro defining architecture as the output of the design phase and the input to implementation; the three types of requirements / architectural drivers (functional, non-functional/quality attributes, and system constraints); and methods for gathering functional requirements (use cases → user flows, broken into actor → use case → event with its action and data).
 - **Redis basics:** `redis/` is a new topic — a RedisInsight notebook (`my-linear-private-notebook.json`, "Basic Strings") working through string commands: `SET`/`GET`, the inline `GET` option on `SET`, and the `NX` (set only if absent), `XX` (set only if present), and `EX` (expire in seconds) flags. First look at Redis as a key-value store.
 - **Self-assessments:** graded question sets to check what has stuck. Each has a `Questions.md`, my answer files, and an `Answers.md` evaluation report with an explanation for every question (see [Assessments](#assessments)). Most live in `technical_learning_and_assessments/` (including the full-stack Assessment #06 under `assessment-06-fullstack/` and the PostgreSQL library Assessment #07 under `assessment-07-sql/`); the other project-based ones live inside the project they cover — Assessment #04 in `fastapi/assessment-04-expense-tracker/` and Assessment #05 in `typescript/assessment-05-react-ts/`.
@@ -84,13 +87,22 @@ labs/
 │       ├── library_setup.sql      # branches, members, authors, books, book_authors, loans + seed
 │       ├── queries.sql            # Submitted answers (Q1–Q13, Q15)
 │       └── 07-sql-result.md       # Evaluation report (4/15)
-├── electron_js/                   # Electron desktop app basics
-│   └── basic/                     # Minimal Electron app (official tutorial)
-│       ├── main.js                # Main process: BrowserWindow, window lifecycle events, macOS patterns
-│       ├── preload.js             # Preload script: injects Chrome/Node/Electron versions
-│       ├── renderer.js            # Renderer process script (empty for now)
-│       ├── index.html             # Page with CSP + draggable circle
-│       └── styles.css             # Transparent background, drag-region styles
+├── electron_js/                   # Electron desktop apps
+│   ├── basic/                     # Minimal Electron app (official tutorial)
+│   │   ├── main.js                # Main process: BrowserWindow, window lifecycle events, macOS patterns
+│   │   ├── preload.js             # Preload script: injects Chrome/Node/Electron versions
+│   │   ├── renderer.js            # Renderer process script (empty for now)
+│   │   ├── index.html             # Page with CSP + draggable circle
+│   │   └── styles.css             # Transparent background, drag-region styles
+│   ├── hashing-app/               # Real-time MD5/SHA-1/SHA-256/SHA-512 hashing tool (Bootstrap)
+│   │   ├── main.js                # Main process: BrowserWindow (nodeIntegration)
+│   │   ├── renderer.js            # Hashes textarea input live via Node's crypto module
+│   │   ├── index.html             # Bootstrap UI, four hash output panels
+│   │   └── package.json           # electron-builder config → Windows installer
+│   └── image-shrink/              # "ImageShrink": JPEG/PNG compressor (imagemin + mozjpeg/pngquant)
+│       ├── main.js                # Menu, About window, IPC (image:minimize/done), shrinkImage, electron-log
+│       ├── package.json           # deps + electron-builder --win config
+│       └── app/                   # Renderer: index.html, about.html, css/ (Materialize), js/, assets/icons/
 ├── fastapi/                       # FastAPI projects, one per folder
 │   ├── README.md
 │   ├── books/                     # Books API, built twice
@@ -178,7 +190,7 @@ labs/
 | Directory                                                                     | What's in it                                                                                          |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | [`technical_learning_and_assessments/`](./technical_learning_and_assessments) | Graded self-assessments with per-question evaluation reports, plus the #06 project                    |
-| [`electron_js/`](./electron_js)                                               | Electron desktop app basics: main/renderer processes, preload scripts, window lifecycle               |
+| [`electron_js/`](./electron_js)                                               | Electron desktop apps: main/renderer, preload, IPC, native menus, and electron-builder packaging      |
 | [`fastapi/`](./fastapi)                                                       | REST APIs with FastAPI: CRUD, SQLAlchemy, response models, routers, bcrypt, JWT auth                  |
 | [`js/`](./js)                                                                 | JavaScript problem solving from Codewars and other practice sites                                     |
 | [`python/`](./python)                                                         | Python data structures, imports, and object-oriented programming                                      |
@@ -216,8 +228,10 @@ cd typescript/react-ts-advance && npm install && npm run dev
 cd typescript/assessment-05-react-ts && npm install && npm run dev  # npm run typecheck for tsc --noEmit
 cd typescript/blog-em && npm install && npm run dev                 # React Query app (fetches the JSONPlaceholder API)
 
-# Electron (desktop app; deps installed per project)
-cd electron_js/basic && npm install && npm start  # runs under nodemon, reloads on .js/.html/.css changes
+# Electron (desktop apps; deps installed per project)
+cd electron_js/basic && npm install && npm start       # tutorial app; nodemon reloads on .js/.html/.css
+cd electron_js/hashing-app && npm install && npm start  # live MD5/SHA hashing; npm run build → Windows installer in dist/
+cd electron_js/image-shrink && npm install && npm run dev  # ImageShrink (nodemon); npm run build → electron-builder --win
 
 # Python
 cd python && python <file>.py
