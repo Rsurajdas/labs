@@ -109,8 +109,8 @@ async function shrinkImage({ imgPath, quality, dest }) {
   }
 }
 
-ipcMain.on("image:minimize", (e, options) => {
-  shrinkImage(options);
+ipcMain.on("image:minimize", (e, data) => {
+  shrinkImage(data);
 });
 
 app.whenReady().then(() => {

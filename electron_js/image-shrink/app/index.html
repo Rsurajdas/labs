@@ -69,11 +69,13 @@
         const imgPath = webUtils.getPathForFile(img.files[0]);
         const quality = slider.value;
 
-        ipcRenderer.send("image:minimize", {
+        const data = {
           imgPath,
           quality,
           dest: path.join(os.homedir(), "imageshrink"),
-        });
+        };
+
+        ipcRenderer.send("image:minimize", data);
       });
 
       ipcRenderer.on("image:done", () => {
