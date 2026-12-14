@@ -2,6 +2,10 @@
 <html>
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
     <title>SysTop | System Monitor</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/all.min.css" />
@@ -26,6 +30,9 @@
           <li><strong>OS: </strong><span id="os"></span></li>
           <li><strong>System Uptime: </strong><span id="sys-uptime"></span></li>
           <li><strong>Memory Total: </strong><span id="mem-total"></span></li>
+          <li>
+            <strong>Memory Available: </strong><span id="mem-avail"></span>
+          </li>
         </ul>
       </div>
       <div class="content">
