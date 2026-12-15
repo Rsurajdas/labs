@@ -1,7 +1,21 @@
-/**
- * This file is loaded via the <script> tag in the index.html file and will
- * be executed in the renderer process for that window. No Node.js APIs are
- * available in this process because `nodeIntegration` is turned off and
- * `contextIsolation` is turned on. Use the contextBridge API in `preload.js`
- * to expose Node.js functionality from the main process.
- */
+let newBtn, openBtn, saveBtn, editor;
+
+const handleNewBtn = () => {};
+const handleOpenBtn = () => {};
+const handleSaveBtn = () => {};
+
+onload = function () {
+  newBtn = document.getElementById("btn-new");
+  openBtn = document.getElementById("btn-open");
+  saveBtn = document.getElementById("btn-save");
+
+  newBtn.addEventListener("click", handleNewBtn);
+  openBtn.addEventListener("click", handleOpenBtn);
+  saveBtn.addEventListener("click", handleSaveBtn);
+
+  editor = CodeMirror(document.getElementById("editor"), {
+    mode: { name: "javascript", json: true },
+    lineNumber: true,
+    theme: "lesser-dark",
+  });
+};
