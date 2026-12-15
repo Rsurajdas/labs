@@ -20,5 +20,8 @@
   "devDependencies": {
     "electron": "^45.7.0",
     "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "codemirror": "^5.65.21"
   }
 }
