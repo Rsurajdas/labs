@@ -38,7 +38,11 @@ const handleOpenBtn = () => {
 const handleSaveBtn = () => {
   const editorContent = editor.getValue();
   const fileEntry = ipcRenderer.sendSync("file-save", editorContent);
-  updateInfo(fileEntry.filePath);
+  if (fileEntry) {
+    updateInfo(fileEntry.filePath);
+  } else {
+    alert("Error saving the file");
+  }
 };
 
 onload = function () {

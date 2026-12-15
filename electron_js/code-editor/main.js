@@ -50,3 +50,20 @@ ipcMain.on("file-open", (e) => {
     e.returnValue = null;
   }
 });
+
+ipcMain.on("file-save", (e, content) => {
+  const filePath = dialog.showSaveDialogSync({
+    filters: [{ name: "Code files", extensions: ["js", "html", "css"] }],
+  });
+
+  if (filePath) {
+    try {
+      fs.writeFileSync(filePath, content, { encoding: "utf-8" });
+      e.returnValue = { filePath };
+    } catch {
+      e.returnValue = null;
+    }
+  } else {
+    e.returnValue = null;
+  }
+});
