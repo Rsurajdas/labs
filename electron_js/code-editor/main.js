@@ -1,5 +1,6 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, ipcMain, dialog } = require("electron");
 const path = require("node:path");
+const fs = require("node:fs");
 
 process.env.NODE_EVN = "development";
 
@@ -34,4 +35,18 @@ app.whenReady().then(() => {
 
 app.on("window-all-closed", function () {
   if (!isMac) app.quit();
+});
+
+ipcMain.on("file-open", (e) => {
+  const paths = dialog.showOpenDialogSync({
+    properties: ["openFile"],
+    filters: [{ name: "Code files", extensions: ["js", "html", "css"] }],
+  });
+  if (paths && paths.length) {
+    const path = paths[0];
+    const fileContent = fs.readFileSync(path, { encoding: "utf-8" });
+    e.returnValue = { content: fileContent, filePath: path };
+  } else {
+    e.returnValue = null;
+  }
 });
