@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu } = require("electron");
+const { app, BrowserWindow, Menu, ipcMain, Notification } = require("electron");
 const log = require("electron-log");
 
 // Set env
@@ -70,3 +70,8 @@ app.on("activate", () => {
 });
 
 app.allowRendererProcessReuse = true;
+
+ipcMain.on("show:notification", (e, options) => {
+  const notification = new Notification(options);
+  notification.show();
+});

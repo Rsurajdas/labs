@@ -2,6 +2,7 @@ const { OSUtils } = require("node-os-utils");
 const dayjs = require("dayjs");
 const duration = require("dayjs/plugin/duration");
 const path = require("path");
+const { ipcRenderer } = require("electron");
 
 dayjs.extend(duration);
 
@@ -11,10 +12,6 @@ let alertFrequency = 1;
 
 function formatUptime(seconds) {
   return dayjs.duration(seconds, "seconds").format("D[d] H[h] m[m] s[s]");
-}
-
-function showNotification(obj) {
-  new Notification(obj.title, obj);
 }
 
 function runNotification(frequency) {
@@ -49,7 +46,7 @@ setInterval(() => {
     }
 
     if (used >= cpuOverload && runNotification(alertFrequency)) {
-      showNotification({
+      ipcRenderer.send("show:notification", {
         title: "CPU overload",
         body: `CPU usage is over ${cpuOverload}%`,
         icon: path.join(__dirname, "img", "icon.png"),
