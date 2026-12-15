@@ -27,7 +27,10 @@ function updateInfo(path) {
 
 const handleNewBtn = () => {
   editor.setValue("");
+  document.getElementById("filename-span").innerText = null;
+  document.getElementById("type-span").innerText = null;
 };
+
 const handleOpenBtn = () => {
   const fileEntry = ipcRenderer.sendSync("file-open");
   if (fileEntry) {
