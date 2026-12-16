@@ -1,5 +1,3 @@
-const { ipcRenderer } = require("electron");
-
 let newBtn, openBtn, saveBtn, editor;
 
 function updateInfo(path) {
@@ -25,6 +23,11 @@ function updateInfo(path) {
   }
 }
 
+function handlePathReceived(fileEntry) {
+  updateInfo(fileEntry.filePath);
+  editor.setValue(fileEntry.content);
+}
+
 const handleNewBtn = () => {
   editor.setValue("");
   document.getElementById("filename-span").innerText = null;
@@ -32,12 +35,11 @@ const handleNewBtn = () => {
 };
 
 const handleOpenBtn = () => {
-  const fileEntry = ipcRenderer.sendSync("file-open");
-  if (fileEntry) {
-    updateInfo(fileEntry.filePath);
-    editor.setValue(fileEntry.content);
-  }
+  window.api.sendMessage("file-open");
 };
+
+window.api.receiveMessage("path-selected", handlePathReceived);
+
 const handleSaveBtn = () => {
   const editorContent = editor.getValue();
   const fileEntry = ipcRenderer.sendSync("file-save", editorContent);

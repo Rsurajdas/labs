@@ -13,8 +13,6 @@ function createWindow() {
     height: 600,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
-      nodeIntegration: true,
-      contextIsolation: false,
     },
   });
 
@@ -45,9 +43,7 @@ ipcMain.on("file-open", (e) => {
   if (paths && paths.length) {
     const path = paths[0];
     const fileContent = fs.readFileSync(path, { encoding: "utf-8" });
-    e.returnValue = { content: fileContent, filePath: path };
-  } else {
-    e.returnValue = null;
+    e.sender.send("path-selected", { content: fileContent, filePath: path });
   }
 });
 
