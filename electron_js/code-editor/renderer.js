@@ -25,7 +25,9 @@ function updateInfo(path) {
 
 function handlePathReceived(fileEntry) {
   updateInfo(fileEntry.filePath);
-  editor.setValue(fileEntry.content);
+  if (fileEntry.content) {
+    editor.setValue(fileEntry.content);
+  }
 }
 
 const handleNewBtn = () => {
@@ -38,17 +40,18 @@ const handleOpenBtn = () => {
   window.api.sendMessage("file-open");
 };
 
-window.api.receiveMessage("path-selected", handlePathReceived);
-
 const handleSaveBtn = () => {
   const editorContent = editor.getValue();
-  const fileEntry = ipcRenderer.sendSync("file-save", editorContent);
+  window.api.sendMessage("file-save", editorContent);
+};
+
+window.api.receiveMessage("path-selected", (fileEntry) => {
   if (fileEntry) {
-    updateInfo(fileEntry.filePath);
+    handlePathReceived(fileEntry);
   } else {
     alert("Error saving the file");
   }
-};
+});
 
 onload = function () {
   newBtn = document.getElementById("btn-new");

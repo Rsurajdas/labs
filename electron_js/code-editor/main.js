@@ -55,11 +55,11 @@ ipcMain.on("file-save", (e, content) => {
   if (filePath) {
     try {
       fs.writeFileSync(filePath, content, { encoding: "utf-8" });
-      e.returnValue = { filePath };
+      e.sender.send("path-selected", { filePath });
     } catch {
-      e.returnValue = null;
+      e.sender.send("path-selected", null);
     }
   } else {
-    e.returnValue = null;
+    e.sender.send("path-selected", null);
   }
 });
