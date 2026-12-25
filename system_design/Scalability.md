@@ -36,6 +36,10 @@ Adding more resources in a form of new instances running on different machines, 
 1. Initial code changes may be required
 2. Increased complexity, coordination overhead
 
+#### Team/Organization Scalability
+
+Increasing productivity while hiring more engineers into the team.
+
 #### Reasons for Productivity Degradation
 
 1. Many crowed meetings
@@ -43,5 +47,3 @@ Adding more resources in a form of new instances running on different machines, 
 3. Business Complexity - Loger ramp up time
 4. Testing is harder and slower
 5. Releases become very risky
-
-#### Team/Organization Scalability
